@@ -1,0 +1,44 @@
+server:
+  port: 8190
+  servlet:
+    context-path: /tasks
+
+bot:
+  token: ${BOT_TOKEN:5706056373:AAFwWn9W9SNhYBhOMmzzz3f8THVMqgD09jQ}
+  name: ${BOT_NAME:TaskInDurkaBot}
+  chatId: ${BOT_CHATID:-863095642}
+
+jira:
+  url: ${JIRA_URL:https://jira.crpt.ru/}
+  username: ${JIRA_USERNAME:tlgrbot}
+  password: ${JIRA_PASSWORD:QBYn3pFG<kLC4NZCr(xg}
+  assignee: ${JIRA_ASSIGNEE:k.dzhigante}
+  projectKey: GISMTOPS
+  logPath: "/app/logs.txt"
+  typeId: 10005
+
+billing:
+  user: ${BILLING_USER:billing-processor}
+  password: ${BILLING_PASSWORD:znxGDDFt6GtbjWkQ}
+
+logs:
+  namespace: ${NAMESPACE:gismt-prod01}
+  component: ${COMPONENT:org-info}
+  limit: ${LIMIT_BYTES:100}
+  lines: ${LIMIT_LINES:100}
+  enableScale: ${ENABLE_SCALE:false}
+  cis:
+    up: ${CIS_UP:30}
+    down: ${CIS_DOWN:10}
+  history:
+    up: ${HISTORY_UP:30}
+    down: ${HISTORY_DOWN:10}
+
+app:
+  createTasks: ${ENABLE_CREATE_TASKS:false}
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO

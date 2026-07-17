@@ -1,0 +1,85 @@
+%APP_NAME%:
+  deployment:
+    replicaCount: 1
+    containers:
+      %APP_NAME%:
+        name: %APP_NAME%
+        env:
+          PROJECT: ""
+          PROJECT_ENV: ""
+          SERVER_PORT: "9678"
+          DATABASE_HOST: "postgres"
+          JIRA_URL: ""
+          JIRA_ASSIGNEE: ""
+          NAMESPACE: ""
+          COMPONENT: ""
+          LIMIT_BYTES: ""
+          LIMIT_LINES: ""
+          ENABLE_SCALE: 
+          CIS_UP: 
+          CIS_DOWN: 
+          HISTORY_UP: 
+          HISTORY_DOWN:
+          ENABLE_CREATE_TASKS:
+        envFromSecret:
+          BOT_TOKEN:
+            key: token
+            name: bot
+          BOT_NAME:
+            key: name
+            name: bot
+          BOT_CHATID:
+            key: chatID
+            name: bot
+          JIRA_USERNAME:
+            key: jira_login
+            name: apps
+          JIRA_PASSWORD:
+            key: jira_password
+            name: apps
+          BILLING_PASSWORD:
+            key: billing_password
+            name: apps
+          BILLING_USER:
+            key: billing_user
+            name: apps
+        ports:
+          - name: "http"
+            containerPort: 9678
+        resources:
+          requests:
+            cpu: 500m
+            memory: 2048Mi
+          limits:
+            cpu: 2000m
+            memory: 8192Mi
+  service:
+    %APP_NAME%:
+       ports:
+         - name: http
+           port: 80
+           targetPort: 9678
+  ingress:
+    %APP_NAME%:
+      annotations:
+        nginx.ingress.kubernetes.io/proxy-body-size: 1024m
+        nginx.ingress.kubernetes.io/proxy-connect-timeout: "900"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "900"
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "900"
+      hosts:
+        - name: '%APP_NAME%.apps.{{ include "FULL_DOMAIN" . }}'
+          paths:
+            - path: "/"
+              serviceName: %APP_NAME%
+              servicePort: 9678
+        - name: 'release.crptech.ru'
+          paths:
+            - path: "/tasks/api/v1/vmalert/alert"
+              serviceName: %APP_NAME%
+              servicePort: 9678
+        - name: 'release.crptech.ru'
+          paths:
+            - path: "/tasks/api/v1/cis/statistic"
+              serviceName: %APP_NAME%
+              servicePort: 9678
+

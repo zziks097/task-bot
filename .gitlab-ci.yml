@@ -1,0 +1,14 @@
+variables:
+  APP_NAME: "task-in-durka"
+  DOCKERFILE_CONTEXT: "."
+  
+include:
+  - project: 'gitlab-ci-templates/common'
+    ref: master
+    file: 'python.ci-template.yml'
+
+  - project: 'gitlab-ci-templates/common'
+    ref: master
+    file: 'landscapes/internal.yml'
+
+
